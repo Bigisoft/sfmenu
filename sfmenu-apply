@@ -1,0 +1,45 @@
+#!/bin/sh
+# sfmenu-apply: points the top menu's slider entries at the compact bars in
+# /usr/share/sfmenu. Each entry's settings file names the QML file the top
+# menu loads for it; only that one path string is swapped, so Jolla's own
+# code keeps handling the menu (editing, reordering, removing).
+# Run as root; the package runs it.
+#   apply    swap the paths (safe to run again; the package runs it after
+#            every update of a package that owns one of these files)
+#   restore  swap them back
+#   check    exit 0 if every entry whose file is present uses its bar
+# The top menu reads these files when the home screen starts; nothing is
+# restarted here.
+
+E=${SFM_E:-/usr/share/jolla-settings/entries}
+S=/usr/share/sfmenu
+
+# file|original QML|compact bar
+MAP="sounds.json|/usr/share/jolla-settings/pages/sounds/VolumeSettingsSlider.qml|$S/MediaVolumeBar.qml
+sounds.json|/usr/share/jolla-settings/pages/sounds/RingtoneVolumeSettingsSlider.qml|$S/RingtoneBar.qml
+brightness.json|/usr/share/jolla-settings/pages/display/BrightnessSettingsSlider.qml|$S/BrightnessBar.qml
+sftorch.json|/usr/share/sftorch/FlashlightBrightnessSlider.qml|$S/FlashlightBar.qml"
+
+# swap FILE FROM TO: replace the quoted string "FROM" with "TO" when it is
+# there exactly once; anything else means a changed file: left alone
+swap() {
+    [ -f "$1" ] || return 0
+    n=$(grep -cF "\"$2\"" "$1")
+    [ "$n" = 1 ] || return 0
+    awk -v from="\"$2\"" -v to="\"$3\"" '{
+        i = index($0, from)
+        if (i) $0 = substr($0, 1, i - 1) to substr($0, i + length(from))
+        print
+    }' "$1" > "$1.sfm" && chmod 644 "$1.sfm" && mv "$1.sfm" "$1"
+}
+
+rc=0
+echo "$MAP" | while IFS='|' read -r f orig bar; do
+    case "$1" in
+    apply) swap "$E/$f" "$orig" "$bar" ;;
+    restore) swap "$E/$f" "$bar" "$orig" ;;
+    check) [ ! -f "$E/$f" ] || grep -qF "\"$bar\"" "$E/$f" || exit 1 ;;
+    *) echo "usage: $0 apply|restore|check" >&2; exit 2 ;;
+    esac
+done || rc=$?
+exit $rc
