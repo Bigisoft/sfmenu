@@ -19,7 +19,7 @@ jobs:
       - name: Collect files
         run: |
           mkdir -p src/qml
-          cp qml/*.qml src/qml/
+          cp qml/*.qml src/qml/ && cp update/* src/
           cp sfmenu-apply sfmenu-topmenu sfmenu.json src/
       - name: Build the RPM
         run: |

@@ -39,6 +39,12 @@ From the top: screen brightness, flashlight, media volume (at 0, so the speaker 
 - The alarm entry is `sfmenu.json` (`system_settings/look_and_feel/topmenu/sfmenu/alarm_volume`). On first install a oneshot job (`/usr/lib/oneshot.d/sfmenu-topmenu`, run as the user with `add-oneshot --all-users --now`) adds it to `/desktop/lipstick-jolla-home/topmenu_shortcuts` right after the ringtone volume; removal takes it out again.
 - The package (`rpm/sfmenu.spec`, built by GitHub Actions in `.github/workflows/rpm.yml`) re-applies the swap through triggers on `jolla-settings-system`, `jolla-settings-system-brightness` and `sftorch`, which fire after our install and after every update of those packages. The scriptlets never restart the home screen.
 
+## Update notices
+
+Once a day the phone asks GitHub whether a newer version of this add-on is out. If there is one, you get a notification; tap it to open the download page, then install the new RPM as before. Nothing is downloaded or installed on its own, and the notice goes away once the update is installed. Turn it off in a terminal on the phone with `dconf write /apps/sfupdate/enabled false` (this turns it off for all add-ons from the same author; `dconf reset /apps/sfupdate/enabled` turns it back on).
+
+Technical: the user timer `sfmenu-update.timer` (enabled for all users with `systemctl --global enable`, runs 10 minutes after the session starts and then hourly) runs `/usr/libexec/sfmenu/sfupdate-check`. Each add-on registers itself in `/usr/share/sfupdate/repos.d/sfmenu` and ships its own copy of the script; the first run of a day checks every registered add-on in one go (`https://api.github.com/repos/<repo>/releases/latest`, no account or token, so only public repositories), the others find it done (state and lock in `~/.cache/sfupdate`). A newer version is kept in dconf `/apps/sfupdate/available/<package>` for the apps and announced once per version with a notification whose tap action opens the release page in the browser. On every run, and right after an install, notices for versions now installed are withdrawn.
+
 ## Uninstall
 
 In the Terminal: `devel-su pkcon remove sfmenu`. The original sliders come back at the next start of the home screen, and the alarm bar leaves the top menu (the alarm keeps the volume you set; set it to 100% first to go back to the stock level).
