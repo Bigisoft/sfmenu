@@ -4,7 +4,7 @@ import org.nemomobile.systemsettings 1.0
 
 // Screen brightness (same setting as Jolla's brightness slider).
 CompactBar {
-    iconSource: "image://theme/icon-m-display"
+    iconSource: "image://theme/icon-m-day"
     minimumValue: 1
     maximumValue: display.maximumBrightness
     value: display.brightness

@@ -9,7 +9,7 @@ import org.nemomobile.systemsettings 1.0
 CompactBar {
     id: root
 
-    iconSource: value > 0 ? "image://theme/icon-m-phone" : "image://theme/icon-m-speaker-mute"
+    iconSource: value > 0 ? "image://theme/icon-m-call" : "image://theme/icon-m-speaker-mute"
     minimumValue: 0
     maximumValue: 100
     value: profile.profile === "silent" ? 0 : profile.ringerVolume
