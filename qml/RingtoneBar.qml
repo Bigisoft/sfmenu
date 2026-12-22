@@ -9,13 +9,13 @@ import org.nemomobile.systemsettings 1.0
 CompactBar {
     id: root
 
-    iconSource: value > 0 ? "image://theme/icon-m-incoming-call" : "image://theme/icon-m-speaker-mute"
+    iconSource: value > 0 ? "image://theme/icon-m-phone" : "image://theme/icon-m-speaker-mute"
     minimumValue: 0
     maximumValue: 100
     value: profile.profile === "silent" ? 0 : profile.ringerVolume
     onMoved: {
-        profile.ringerVolume = Math.round(value)
-        profile.profile = value > 0 ? "general" : "silent"
+        profile.ringerVolume = Math.round(newValue)
+        profile.profile = newValue > 0 ? "general" : "silent"
     }
     onDownChanged: if (down) playDelay.restart(); else feedback.stop()
 

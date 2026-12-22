@@ -12,7 +12,7 @@ CompactBar {
     maximumValue: 100
     value: 100
     onMoved: {
-        value = Math.round(value)
+        root.value = Math.round(newValue)
         sendTimer.restart()
     }
 

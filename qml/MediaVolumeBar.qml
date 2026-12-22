@@ -10,7 +10,7 @@ CompactBar {
     maximumValue: volume.maximumVolume
     dragMaximum: volume.restrictedVolume !== volume.maximumVolume ? volume.restrictedVolume : volume.maximumVolume
     value: volume.volume
-    onMoved: volume.volume = Math.round(value)
+    onMoved: volume.volume = Math.round(newValue)
 
     VolumeControl { id: volume }
 }

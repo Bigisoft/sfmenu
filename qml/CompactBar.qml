@@ -27,7 +27,7 @@ SettingsControl {
     readonly property real barHeight: Math.round(Theme.itemSizeExtraSmall * 0.85)
 
     // a new value from the user; the backend applies it
-    signal moved(real value)
+    signal moved(real newValue)
 
     contentHeight: barHeight + Theme.paddingMedium
     _showPress: false

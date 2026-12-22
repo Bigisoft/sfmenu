@@ -8,7 +8,7 @@ CompactBar {
     minimumValue: 1
     maximumValue: display.maximumBrightness
     value: display.brightness
-    onMoved: display.brightness = Math.round(value)
+    onMoved: display.brightness = Math.round(newValue)
 
     DisplaySettings { id: display }
 }
