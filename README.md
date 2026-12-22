@@ -17,6 +17,12 @@ It also adds an **alarm volume** bar. The alarm has its own volume, separate fro
 
 Which bars show, and in which order, is still up to you in **Settings > Top menu**, like any top menu item.
 
+## Screenshot
+
+<img src="docs/bars.jpg" width="420" alt="The five compact bars: screen brightness, flashlight, media volume (muted), ringtone volume and alarm volume">
+
+From the top: screen brightness, flashlight, media volume (at 0, so the speaker is crossed out), ringtone volume and alarm volume.
+
 ## Install
 
 1. On your Jolla phone, allow apps from outside the Jolla Store: **Settings > Security > Untrusted software** and turn it on.
