@@ -17,8 +17,10 @@ S=/usr/share/sfmenu
 # file|original QML|compact bar
 MAP="sounds.json|/usr/share/jolla-settings/pages/sounds/VolumeSettingsSlider.qml|$S/MediaVolumeBar.qml
 sounds.json|/usr/share/jolla-settings/pages/sounds/RingtoneVolumeSettingsSlider.qml|$S/RingtoneBar.qml
+sounds.json|/usr/share/jolla-settings/pages/sounds/SoundsPage.qml|$S/SoundsPage.qml
 brightness.json|/usr/share/jolla-settings/pages/display/BrightnessSettingsSlider.qml|$S/BrightnessBar.qml
-sftorch.json|/usr/share/sftorch/FlashlightBrightnessSlider.qml|$S/FlashlightBar.qml"
+sftorch.json|/usr/share/sftorch/FlashlightBrightnessSlider.qml|$S/FlashlightBar.qml
+sfeq.json|/usr/share/sfeq/topmenu/CallMusicSlider.qml|$S/CallMusicBar.qml"
 
 # swap FILE FROM TO: replace the quoted string "FROM" with "TO" when it is
 # there exactly once; anything else means a changed file: left alone

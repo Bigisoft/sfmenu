@@ -1,15 +1,15 @@
 #!/bin/sh
-# Adds the "Alarm volume" bar to the top menu, right after the ringtone
-# volume (or at the end), unless it is already there. With "remove" it
-# takes it out again.
+# Takes the old "Alarm volume" bar out of the top menu (versions before
+# 1.2 put it there; the alarm volume is now a slider in Settings > Sounds
+# and feedback).
 #
 # Installed as /usr/lib/oneshot.d/sfmenu-topmenu and always run as the phone
 # user, never as root: the package's %post runs it with
 # "add-oneshot --all-users --now" (at once in a running session, else at
-# the next login), and %preun runs it with "remove" for each user.
+# the next login), and %preun runs it for each user. Takes the argument
+# "remove", which older packages pass, and does the same without it.
 K=/desktop/lipstick-jolla-home/topmenu_shortcuts
 T=system_settings/look_and_feel/topmenu/sfmenu/alarm_volume
-A=system_settings/look_and_feel/sounds/ringer_volume
 
 [ "$(id -u)" -ne 0 ] || exit 1
 if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
@@ -18,19 +18,6 @@ if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
     export DBUS_SESSION_BUS_ADDRESS=unix:path=$s
 fi
 cur=$(dconf read "$K") || exit 1
-
-case "$1" in
-remove)
-    case "$cur" in *"'$T'"*) ;; *) exit 0 ;; esac
-    new=$(echo "$cur" | sed -e "s|, '$T'||" -e "s|'$T', ||" -e "s|\['$T'\]|@as []|")
-    ;;
-*)
-    case "$cur" in
-    ""|*"'$T'"*) exit 0 ;;
-    "@as []") new="['$T']" ;;
-    *"'$A'"*) new=$(echo "$cur" | sed "s|'$A'|'$A', '$T'|") ;;
-    *) new=$(echo "$cur" | sed "s|]\$|, '$T']|") ;;
-    esac
-    ;;
-esac
+case "$cur" in *"'$T'"*) ;; *) exit 0 ;; esac
+new=$(echo "$cur" | sed -e "s|, '$T'||" -e "s|'$T', ||" -e "s|\['$T'\]|@as []|")
 dconf write "$K" "$new"

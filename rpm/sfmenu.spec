@@ -27,11 +27,10 @@ Jolla phones.
 
 %install
 rm -rf %{buildroot}
-for f in CompactBar BrightnessBar FlashlightBar MediaVolumeBar RingtoneBar AlarmBar; do
+for f in CompactBar BrightnessBar FlashlightBar MediaVolumeBar RingtoneBar CallMusicBar AlarmVolumeSlider SoundsPage; do
     install -D -m 644 %{_sourcedir}/qml/$f.qml %{buildroot}/usr/share/sfmenu/$f.qml
 done
 install -D -m 755 %{_sourcedir}/sfmenu-apply %{buildroot}/usr/libexec/sfmenu/sfmenu-apply
-install -D -m 644 %{_sourcedir}/sfmenu.json %{buildroot}/usr/share/jolla-settings/entries/sfmenu.json
 install -D -m 755 %{_sourcedir}/sfmenu-topmenu %{buildroot}/usr/lib/oneshot.d/sfmenu-topmenu
 install -D -m 755 %{_sourcedir}/sfupdate-check %{buildroot}/usr/libexec/%{name}/sfupdate-check
 install -D -m 644 %{_sourcedir}/%{name}-update.service %{buildroot}/usr/lib/systemd/user/%{name}-update.service
@@ -70,6 +69,10 @@ exit 0
 /usr/libexec/sfmenu/sfmenu-apply apply >/dev/null 2>&1 || :
 exit 0
 
+%triggerin -- sfeq
+/usr/libexec/sfmenu/sfmenu-apply apply >/dev/null 2>&1 || :
+exit 0
+
 %preun
 if [ "$1" -eq 0 ]; then
     if loginctl list-sessions 2>/dev/null | grep -q seat0; then
@@ -97,5 +100,4 @@ exit 0
 %defattr(-,root,root,-)
 /usr/share/sfmenu
 /usr/libexec/sfmenu
-/usr/share/jolla-settings/entries/sfmenu.json
 /usr/lib/oneshot.d/sfmenu-topmenu
